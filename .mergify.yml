@@ -95,20 +95,5 @@ pull_request_rules:
       queue:
         name: lowprio
 
-  - name: request review
-    conditions:
-      - -author=dependabot[bot]
-      - -author=mergify-ci-bot
-      - -merged
-      - -closed
-      - and: *CheckRuns
-      - "#approved-reviews-by=0"
-      - "#changes-requested-reviews-by=0"
-      - "review-requested!=@devs"
-    actions:
-      request_reviews:
-        teams:
-          - devs
-
 merge_queue:
   max_parallel_checks: 5
