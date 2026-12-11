@@ -46,7 +46,6 @@ pull_request_rules:
       - label=hotfix
       - "#changes-requested-reviews-by=0"
       - "#review-requested=0"
-      - label!=manual merge
     actions:
       queue:
         name: hotfix
@@ -60,7 +59,6 @@ pull_request_rules:
       - "#changes-requested-reviews-by=0"
       - "#review-threads-unresolved=0"
       - "#review-requested=0"
-      - label!=manual merge
     actions:
       queue:
 
@@ -69,7 +67,6 @@ pull_request_rules:
       - and: *CheckRuns
       - "check-success=Rule: Conventional Commit (post_check)"
       - author=mergify-ci-bot
-      - label!=manual merge
       - "title~=^chore: bump"
       - "#commits=1"
       - head~=^clifus/
@@ -83,7 +80,6 @@ pull_request_rules:
       - "check-success=Rule: Conventional Commit (post_check)"
       - head=trivy/daily-report
       - author=mergify-ci-bot
-      - label!=manual merge
       - label!=new CVE
       - "#commits=1"
     actions:
@@ -94,7 +90,6 @@ pull_request_rules:
     conditions:
       - and: *CheckRuns
       - author=dependabot[bot]
-      - label!=manual merge
       - "#commits=1"
     actions:
       queue:
