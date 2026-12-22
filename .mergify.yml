@@ -62,30 +62,6 @@ pull_request_rules:
     actions:
       queue:
 
-  - name: automatic merge for clifus version bump
-    conditions:
-      - and: *CheckRuns
-      - "check-success=Rule: Conventional Commit (post_check)"
-      - author=mergify-ci-bot
-      - "title~=^chore: bump"
-      - "#commits=1"
-      - head~=^clifus/
-    actions:
-      queue:
-        name: lowprio
-
-  - name: automatic merge from trivy
-    conditions:
-      - and: *CheckRuns
-      - "check-success=Rule: Conventional Commit (post_check)"
-      - head=trivy/daily-report
-      - author=mergify-ci-bot
-      - label!=new CVE
-      - "#commits=1"
-    actions:
-      queue:
-        name: lowprio
-
   - name: automatic merge from dependabot
     conditions:
       - and: *CheckRuns
@@ -98,7 +74,6 @@ pull_request_rules:
   - name: request review
     conditions:
       - -author=dependabot[bot]
-      - -author=mergify-ci-bot
       - -merged
       - -closed
       - and: *CheckRuns
